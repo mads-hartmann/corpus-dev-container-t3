@@ -9,6 +9,12 @@ const config = {
   reactStrictMode: true,
 
   /**
+   * Allow Ona exposed-port hosts to reach the dev server (HMR/assets) when the
+   * app is opened through the runner's forwarded-port URL instead of localhost.
+   */
+  allowedDevOrigins: ["*.eu-runner.flex.doptig.cloud"],
+
+  /**
    * If you are using `appDir` then you must comment the below `i18n` config out.
    *
    * @see https://github.com/vercel/next.js/issues/41980

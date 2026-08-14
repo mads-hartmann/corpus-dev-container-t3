@@ -1,0 +1,34 @@
+tasks:
+  install:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+  build:
+    name: Build
+    command: npm run build
+    dependsOn:
+      - install
+    triggeredBy:
+      - manual
+  typecheck:
+    name: Typecheck
+    command: npm run typecheck
+    dependsOn:
+      - install
+    triggeredBy:
+      - manual
+
+services:
+  web:
+    name: Web app
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Web app" --protocol http
+        npm run dev -- --hostname 0.0.0.0
+      ready: curl -fsS http://localhost:3000
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
